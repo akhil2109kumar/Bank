@@ -1,9 +1,15 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+SEED_USERS = [
+  { name: "Alice Kumar",   email: "alice@bank.test",   api_token: "token_alice_00000001" },
+  { name: "Bob Sharma",    email: "bob@bank.test",     api_token: "token_bob_000000002" },
+  { name: "Carol Singh",   email: "carol@bank.test",   api_token: "token_carol_0000003" },
+  { name: "Dave Patel",    email: "dave@bank.test",    api_token: "token_dave_00000004" },
+  { name: "Eve Nair",      email: "eve@bank.test",     api_token: "token_eve_000000005" }
+].freeze
+
+SEED_USERS.each do |attrs|
+  user = User.find_or_initialize_by(email: attrs[:email])
+  user.assign_attributes(name: attrs[:name], api_token: attrs[:api_token])
+  user.save!
+end
+
+puts "\nDone. #{User.count} users."
