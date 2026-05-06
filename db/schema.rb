@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_06_100755) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_06_121255) do
   create_table "accounts", force: :cascade do |t|
     t.string "account_number", null: false
     t.bigint "balance", default: 0, null: false
@@ -34,6 +34,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_06_100755) do
     t.json "metadata", null: false
     t.string "reference_id", null: false
     t.bigint "related_account_id"
+    t.integer "status", default: 1, null: false
     t.datetime "updated_at", null: false
     t.index ["account_id", "reference_id", "kind"], name: "idx_transactions_idempotency", unique: true
     t.index ["account_id"], name: "index_transactions_on_account_id"

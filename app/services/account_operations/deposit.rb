@@ -24,6 +24,7 @@ module AccountOperations
 
         txn = acct.transactions.create!(
           kind: :deposit,
+          status: :completed,
           amount: @amount_cents,
           currency: @currency,
           reference_id: @idempotency_key,
