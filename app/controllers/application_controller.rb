@@ -9,7 +9,7 @@ class ApplicationController < ActionController::API
   def authenticate!
     token = request.headers["Authorization"]&.sub(/\ABearer\s+/, "")
     @current_user = User.find_by(api_token: token)
-    render_error(:UNAUTHORIZED, "Invalid or missing API token", :unauthorized) unless @current_user
+    render_error(:UNAUTHORIZED, "Invalid or missing API token") unless @current_user
   end
 
   def current_user  = @current_user
@@ -22,7 +22,9 @@ class ApplicationController < ActionController::API
     CURRENCY_MISMATCH:  :unprocessable_entity,
     DUPLICATE_REQUEST:  :conflict,
     NOT_FOUND:          :not_found,
-    VALIDATION_ERROR:   :unprocessable_entity
+    VALIDATION_ERROR:   :unprocessable_entity,
+    UNAUTHORIZED:       :unauthorized,
+    BAD_REQUEST:        :bad_request
   }.freeze
 
   def handle_result(result)
@@ -34,15 +36,16 @@ class ApplicationController < ActionController::API
     end
   end
 
-  def render_error(code, message, status = :unprocessable_entity)
+  def render_error(code, message, status = nil)
+    status ||= ERROR_STATUS_MAP.fetch(code, :unprocessable_entity)
     render json: { error: { code: code, message: message } }, status: status
   end
 
   def not_found
-    render_error(:NOT_FOUND, "Resource not found", :not_found)
+    render_error(:NOT_FOUND, "Resource not found")
   end
 
   def bad_request(e)
-    render_error(:BAD_REQUEST, e.message, :bad_request)
+    render_error(:BAD_REQUEST, e.message)
   end
 end

@@ -5,7 +5,8 @@ class CursorPaginator
   DEFAULT_LIMIT = 20
 
   def self.call(scope:, cursor:, limit:)
-    limit = [ [ limit.to_i, 1 ].max, MAX_LIMIT ].min
+    parsed = limit.present? ? limit.to_i : DEFAULT_LIMIT
+    limit = [ [ parsed, 1 ].max, MAX_LIMIT ].min
     scope = scope.where("id < ?", cursor) if cursor.present?
 
     records = scope.limit(limit + 1).to_a
