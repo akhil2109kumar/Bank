@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  get "/health", to: proc { [ 200, {}, [ { status: "ok" }.to_json ] ] }
+  get "/health", to: proc { [ 200, { "Content-Type" => "application/json" }, [ '{"status":"ok"}' ] ] }
 
   scope "/accounts/me" do
     get "/", to: "accounts#show"

@@ -48,3 +48,7 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 end
+
+gem "rspec-rails", "~> 8.0", groups: [ :development, :test ]
+
+gem "database_cleaner-active_record", "~> 2.2", group: :test
